@@ -38,7 +38,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 
 // API URL'ini doğrudan tanımla
-const API_URL = 'http://localhost:5001'
+const API_URL = 'https://pazar-liocom-production.up.railway.app'
 
 const Ilanlarim = () => {
   const navigate = useNavigate()
@@ -75,7 +75,7 @@ const Ilanlarim = () => {
             throw new Error('Kullanıcı ID bulunamadı')
           }
           
-          const response = await fetch(`${API_URL}/api/ilanlar/kullanici/${userId}`, {
+          const response = await fetch(`${API_URL}/api/ilanlar/benim-ilanlarim`, {
             headers: {
               'Authorization': `Bearer ${user.token}`
             }
@@ -259,19 +259,19 @@ const Ilanlarim = () => {
         >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
             <div className="mb-4 lg:mb-0">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-2">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-2">
                 İlanlarım
               </h1>
-              <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+              <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base md:text-lg">
                 İlanlarınızı yönetin ve performansınızı takip edin
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 to="/ilan-ver"
-                className="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-2xl font-semibold hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-sm sm:text-base"
+                className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl sm:rounded-2xl font-semibold hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-xs sm:text-sm md:text-base"
               >
-                <FaPlus className="mr-2" />
+                <FaPlus className="mr-1 sm:mr-2 w-3 h-3 sm:w-4 sm:h-4" />
                 Yeni İlan Ekle
               </Link>
             </div>
@@ -339,55 +339,55 @@ const Ilanlarim = () => {
 
         {/* Stats Cards */}
         <motion.div 
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg p-4 sm:p-6 border border-slate-200 dark:border-slate-700">
+          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-lg p-3 sm:p-4 md:p-6 border border-slate-200 dark:border-slate-700">
             <div className="flex items-center">
-              <div className="p-2 sm:p-3 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
-                <FaChartLine className="text-blue-600 dark:text-blue-400 text-lg sm:text-xl" />
+              <div className="p-2 sm:p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg sm:rounded-xl">
+                <FaChartLine className="text-blue-600 dark:text-blue-400 text-sm sm:text-lg md:text-xl" />
               </div>
-              <div className="ml-3 sm:ml-4">
+              <div className="ml-2 sm:ml-3 md:ml-4">
                 <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Toplam İlan</p>
-                <p className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{stats.total}</p>
+                <p className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white">{stats.total}</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg p-4 sm:p-6 border border-slate-200 dark:border-slate-700">
+          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-lg p-3 sm:p-4 md:p-6 border border-slate-200 dark:border-slate-700">
             <div className="flex items-center">
-              <div className="p-2 sm:p-3 bg-green-100 dark:bg-green-900/30 rounded-xl">
-                <FaRocket className="text-green-600 dark:text-green-400 text-lg sm:text-xl" />
+              <div className="p-2 sm:p-3 bg-green-100 dark:bg-green-900/30 rounded-lg sm:rounded-xl">
+                <FaRocket className="text-green-600 dark:text-green-400 text-sm sm:text-lg md:text-xl" />
               </div>
-              <div className="ml-3 sm:ml-4">
+              <div className="ml-2 sm:ml-3 md:ml-4">
                 <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Aktif İlan</p>
-                <p className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{stats.active}</p>
+                <p className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white">{stats.active}</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg p-4 sm:p-6 border border-slate-200 dark:border-slate-700">
+          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-lg p-3 sm:p-4 md:p-6 border border-slate-200 dark:border-slate-700">
             <div className="flex items-center">
-              <div className="p-2 sm:p-3 bg-yellow-100 dark:bg-yellow-900/30 rounded-xl">
-                <FaTrophy className="text-yellow-600 dark:text-yellow-400 text-lg sm:text-xl" />
+              <div className="p-2 sm:p-3 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg sm:rounded-xl">
+                <FaTrophy className="text-yellow-600 dark:text-yellow-400 text-sm sm:text-lg md:text-xl" />
               </div>
-              <div className="ml-3 sm:ml-4">
+              <div className="ml-2 sm:ml-3 md:ml-4">
                 <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Satılan</p>
-                <p className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{stats.sold}</p>
+                <p className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white">{stats.sold}</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg p-4 sm:p-6 border border-slate-200 dark:border-slate-700">
+          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-lg p-3 sm:p-4 md:p-6 border border-slate-200 dark:border-slate-700">
             <div className="flex items-center">
-              <div className="p-2 sm:p-3 bg-purple-100 dark:bg-purple-900/30 rounded-xl">
-                <FaMoneyBillWave className="text-purple-600 dark:text-purple-400 text-lg sm:text-xl" />
+              <div className="p-2 sm:p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg sm:rounded-xl">
+                <FaMoneyBillWave className="text-purple-600 dark:text-purple-400 text-sm sm:text-lg md:text-xl" />
               </div>
-              <div className="ml-3 sm:ml-4">
+              <div className="ml-2 sm:ml-3 md:ml-4">
                 <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Toplam Değer</p>
-                <p className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">₺{stats.totalValue.toLocaleString()}</p>
+                <p className="text-sm sm:text-lg md:text-2xl font-bold text-slate-900 dark:text-white">₺{stats.totalValue.toLocaleString()}</p>
               </div>
             </div>
           </div>

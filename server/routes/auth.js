@@ -638,4 +638,82 @@ router.put('/profile', auth, async (req, res) => {
   }
 })
 
+// Kapsamlı profil güncelleme
+router.put('/profil-guncelle', auth, async (req, res) => {
+  try {
+    const { ad, soyad, email, telefon, dogumTarihi, konum, bio, website, sosyalMedya } = req.body
+
+    // E-posta değiştiyse ve başka bir kullanıcı tarafından kullanılıyorsa
+    if (email !== req.user.email) {
+      const existingUser = await User.findOne({ email })
+      if (existingUser) {
+        return res.status(400).json({ message: 'Bu e-posta adresi zaten kullanılıyor' })
+      }
+    }
+
+    // Kullanıcı bilgilerini güncelle
+    req.user.ad = ad || req.user.ad
+    req.user.soyad = soyad || req.user.soyad
+    req.user.email = email || req.user.email
+    req.user.telefon = telefon || req.user.telefon
+    req.user.dogumTarihi = dogumTarihi || req.user.dogumTarihi
+    req.user.konum = konum || req.user.konum
+    req.user.bio = bio || req.user.bio
+    req.user.website = website || req.user.website
+    req.user.sosyalMedya = sosyalMedya || req.user.sosyalMedya
+
+    await req.user.save()
+
+    res.json({
+      success: true,
+      message: 'Profil başarıyla güncellendi',
+      user: {
+        id: req.user._id,
+        ad: req.user.ad,
+        soyad: req.user.soyad,
+        email: req.user.email,
+        telefon: req.user.telefon,
+        dogumTarihi: req.user.dogumTarihi,
+        konum: req.user.konum,
+        bio: req.user.bio,
+        website: req.user.website,
+        sosyalMedya: req.user.sosyalMedya,
+        profilFotografi: req.user.profilFotografi
+      }
+    })
+  } catch (error) {
+    console.error('Profil güncelleme hatası:', error)
+    res.status(500).json({ message: 'Sunucu hatası' })
+  }
+})
+
+// Şifre değiştirme
+router.put('/sifre-degistir', auth, async (req, res) => {
+  try {
+    const { mevcutSifre, yeniSifre } = req.body
+
+    // Mevcut şifreyi kontrol et
+    const isMatch = await bcrypt.compare(mevcutSifre, req.user.sifre)
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Mevcut şifre yanlış' })
+    }
+
+    // Yeni şifreyi hashle
+    const salt = await bcrypt.genSalt(10)
+    const hashedPassword = await bcrypt.hash(yeniSifre, salt)
+
+    // Şifreyi güncelle
+    req.user.sifre = hashedPassword
+    await req.user.save()
+
+    res.json({
+      success: true,
+      message: 'Şifre başarıyla değiştirildi'
+    })
+  } catch (error) {
+    console.error('Şifre değiştirme hatası:', error)
+    res.status(500).json({ message: 'Sunucu hatası' })
+  }
+})
+
 module.exports = router 

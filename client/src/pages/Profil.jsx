@@ -89,7 +89,6 @@ const Profil = () => {
   })
 
   // Profil fotoğrafı
-  const [profileImage, setProfileImage] = useState(null)
   const [imagePreview, setImagePreview] = useState('')
 
   useEffect(() => {
@@ -121,7 +120,6 @@ const Profil = () => {
   const handleImageChange = (e) => {
     const file = e.target.files[0]
     if (file) {
-      setProfileImage(file)
       const reader = new FileReader()
       reader.onload = () => setImagePreview(reader.result)
       reader.readAsDataURL(file)
@@ -134,34 +132,34 @@ const Profil = () => {
     setSuccess('')
 
     try {
-      const formData = new FormData()
-      formData.append('ad', profileData.ad)
-      formData.append('soyad', profileData.soyad)
-      formData.append('email', profileData.email)
-      formData.append('telefon', profileData.telefon)
-      formData.append('dogumTarihi', profileData.dogumTarihi)
-      formData.append('konum', profileData.konum)
-      formData.append('bio', profileData.bio)
-      formData.append('website', profileData.website)
-      formData.append('sosyalMedya', JSON.stringify(profileData.sosyalMedya))
-      
-      if (profileImage) {
-        formData.append('profilFotografi', profileImage)
-      }
-
-      const response = await fetch('http://localhost:5001/profil-guncelle', {
+      const response = await fetch('https://pazar-liocom-production.up.railway.app/api/profil-guncelle', {
         method: 'PUT',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${user.token}`
         },
-        body: formData
+        body: JSON.stringify({
+          ad: profileData.ad,
+          soyad: profileData.soyad,
+          email: profileData.email,
+          telefon: profileData.telefon,
+          dogumTarihi: profileData.dogumTarihi,
+          konum: profileData.konum,
+          bio: profileData.bio,
+          website: profileData.website,
+          sosyalMedya: profileData.sosyalMedya
+        })
       })
 
       const data = await response.json()
 
       if (data.success) {
         setSuccess('Profil bilgileriniz başarıyla güncellendi!')
-        localStorage.setItem('user', JSON.stringify(data.user))
+        // Kullanıcı verilerini güncelle
+        const updatedUser = { ...user, ...data.user }
+        localStorage.setItem('user', JSON.stringify(updatedUser))
+        // Context'i güncelle
+        window.location.reload() // Geçici çözüm
       } else {
         setError(data.message || 'Profil güncellenirken bir hata oluştu')
       }
@@ -183,11 +181,11 @@ const Profil = () => {
     setSuccess('')
 
     try {
-      const response = await fetch('http://localhost:5001/sifre-degistir', {
+      const response = await fetch('https://pazar-liocom-production.up.railway.app/api/sifre-degistir', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
+          'Authorization': `Bearer ${user.token}`
         },
         body: JSON.stringify({
           mevcutSifre: passwordData.mevcutSifre,
@@ -214,6 +212,29 @@ const Profil = () => {
     }
   }
 
+
+  // Kullanıcı verilerini yükle
+  useEffect(() => {
+    if (user) {
+      setProfileData({
+        ad: user.ad || user.user?.ad || '',
+        soyad: user.soyad || user.user?.soyad || '',
+        email: user.email || user.user?.email || '',
+        telefon: user.telefon || user.user?.telefon || '',
+        dogumTarihi: user.dogumTarihi || user.user?.dogumTarihi || '',
+        konum: user.konum || user.user?.konum || '',
+        bio: user.bio || user.user?.bio || '',
+        website: user.website || user.user?.website || '',
+        sosyalMedya: user.sosyalMedya || user.user?.sosyalMedya || {
+          instagram: '',
+          twitter: '',
+          facebook: '',
+          linkedin: ''
+        }
+      })
+    }
+  }, [user])
+
   const handleLogout = () => {
     logout()
     navigate('/')
@@ -231,27 +252,27 @@ const Profil = () => {
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-500"></div>
+        <div className="animate-spin rounded-full h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 lg:h-32 lg:w-32 border-t-2 border-b-2 border-blue-500"></div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-4 sm:py-6 md:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 mb-4"
+            className="flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base"
           >
-            <FaArrowLeft className="mr-2" />
+            <FaArrowLeft className="mr-1 sm:mr-2 w-3 h-3 sm:w-4 sm:h-4" />
             Geri Dön
           </button>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
             Profil Ayarları
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-2">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1 sm:mt-2">
             Hesap bilgilerinizi ve tercihlerinizi yönetin
           </p>
         </div>
@@ -274,21 +295,22 @@ const Profil = () => {
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
           {/* Tab Navigation */}
           <div className="border-b border-gray-200 dark:border-gray-700">
-            <nav className="flex space-x-8 px-6">
+            <nav className="flex flex-wrap space-x-2 sm:space-x-4 lg:space-x-8 px-3 sm:px-6 overflow-x-auto">
               {tabs.map((tab) => {
                 const Icon = tab.icon
                 return (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`py-4 px-1 border-b-2 font-medium text-sm flex items-center ${
+                    className={`py-3 sm:py-4 px-1 border-b-2 font-medium text-xs sm:text-sm flex items-center whitespace-nowrap ${
                       activeTab === tab.id
                         ? 'border-blue-500 text-blue-600 dark:text-blue-400'
                         : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600'
                     }`}
                   >
-                    <Icon className="mr-2" />
-                    {tab.name}
+                    <Icon className="mr-1 sm:mr-2 w-3 h-3 sm:w-4 sm:h-4" />
+                    <span className="hidden sm:inline">{tab.name}</span>
+                    <span className="sm:hidden">{tab.name.split(' ')[0]}</span>
                   </button>
                 )
               })}
@@ -306,6 +328,12 @@ const Profil = () => {
                       {imagePreview ? (
                         <img
                           src={imagePreview}
+                          alt="Profil"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : user?.profilFotografi ? (
+                        <img
+                          src={user.profilFotografi}
                           alt="Profil"
                           className="w-full h-full object-cover"
                         />
@@ -432,6 +460,75 @@ const Profil = () => {
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
                       placeholder="https://example.com"
                     />
+                  </div>
+                </div>
+
+                {/* Sosyal Medya */}
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
+                    Sosyal Medya
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Instagram
+                      </label>
+                      <input
+                        type="text"
+                        value={profileData.sosyalMedya.instagram}
+                        onChange={(e) => setProfileData({
+                          ...profileData, 
+                          sosyalMedya: {...profileData.sosyalMedya, instagram: e.target.value}
+                        })}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                        placeholder="@kullaniciadi"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Twitter
+                      </label>
+                      <input
+                        type="text"
+                        value={profileData.sosyalMedya.twitter}
+                        onChange={(e) => setProfileData({
+                          ...profileData, 
+                          sosyalMedya: {...profileData.sosyalMedya, twitter: e.target.value}
+                        })}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                        placeholder="@kullaniciadi"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Facebook
+                      </label>
+                      <input
+                        type="text"
+                        value={profileData.sosyalMedya.facebook}
+                        onChange={(e) => setProfileData({
+                          ...profileData, 
+                          sosyalMedya: {...profileData.sosyalMedya, facebook: e.target.value}
+                        })}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                        placeholder="facebook.com/kullaniciadi"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        LinkedIn
+                      </label>
+                      <input
+                        type="text"
+                        value={profileData.sosyalMedya.linkedin}
+                        onChange={(e) => setProfileData({
+                          ...profileData, 
+                          sosyalMedya: {...profileData.sosyalMedya, linkedin: e.target.value}
+                        })}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                        placeholder="linkedin.com/in/kullaniciadi"
+                      />
+                    </div>
                   </div>
                 </div>
 

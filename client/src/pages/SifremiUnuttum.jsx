@@ -39,7 +39,7 @@ const SifremiUnuttum = () => {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5001/sifremi-unuttum', {
+      const response = await fetch('https://pazar-liocom-production.up.railway.app/sifremi-unuttum', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -74,7 +74,7 @@ const SifremiUnuttum = () => {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5001/sifre-sifirlama-dogrula', {
+      const response = await fetch('https://pazar-liocom-production.up.railway.app/sifre-sifirlama-dogrula', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -119,7 +119,7 @@ const SifremiUnuttum = () => {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5001/yeni-sifre-belirle', {
+      const response = await fetch('https://pazar-liocom-production.up.railway.app/yeni-sifre-belirle', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

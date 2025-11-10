@@ -58,6 +58,32 @@ const userSchema = new mongoose.Schema({
   engellendi: {
     type: Boolean,
     default: false
+  },
+  dogumTarihi: {
+    type: Date,
+    default: null
+  },
+  konum: {
+    type: String,
+    default: ''
+  },
+  bio: {
+    type: String,
+    default: ''
+  },
+  website: {
+    type: String,
+    default: ''
+  },
+  sosyalMedya: {
+    instagram: { type: String, default: '' },
+    twitter: { type: String, default: '' },
+    facebook: { type: String, default: '' },
+    linkedin: { type: String, default: '' }
+  },
+  profilFotografi: {
+    type: String,
+    default: ''
   }
 })
 

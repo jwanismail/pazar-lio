@@ -20,14 +20,14 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
 
   return (
     <nav className="bg-white dark:bg-gray-800 shadow-lg rounded-[50px]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+        <div className="flex justify-between h-12 sm:h-14 md:h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center">
               <img 
                 src={darkMode ? "/darkmode/d-logo.png" : "/logo.png"}
                 alt="pazarLio" 
-                className="h-32 object-contain"
+                className="h-16 sm:h-20 md:h-24 lg:h-32 object-contain"
               />
             </Link>
           </div>
@@ -37,17 +37,17 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
               onClick={toggleMenu}
               className="p-2 rounded-md text-gray-500 dark:text-gray-300 hover:text-gray-700 dark:hover:text-gray-100 focus:outline-none"
             >
-              {isMenuOpen ? <FaTimes className="h-6 w-6" /> : <FaBars className="h-6 w-6" />}
+              {isMenuOpen ? <FaTimes className="h-5 w-5 sm:h-6 sm:w-6" /> : <FaBars className="h-5 w-5 sm:h-6 sm:w-6" />}
             </button>
           </div>
           
-          <div className="hidden sm:flex items-center space-x-4">
+          <div className="hidden sm:flex items-center space-x-2 md:space-x-4">
             <Link
               to="/kesfet"
-              className={`text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 flex items-center ${location.pathname === '/kesfet' ? 'font-bold underline' : ''}`}
+              className={`text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 flex items-center text-sm md:text-base ${location.pathname === '/kesfet' ? 'font-bold underline' : ''}`}
             >
-              <FaSearch className="h-5 w-5" />
-              <span className="ml-2">Keşfet</span>
+              <FaSearch className="h-4 w-4 md:h-5 md:w-5" />
+              <span className="ml-1 md:ml-2">Keşfet</span>
             </Link>
             
             {user ? (

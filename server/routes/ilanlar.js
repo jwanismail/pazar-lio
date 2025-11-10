@@ -64,39 +64,27 @@ router.get('/', async (req, res) => {
   }
 })
 
-// Tekil ilan detayını getir
-router.get('/:id', async (req, res) => {
-  try {
-    const ilan = await Ilan.findById(req.params.id)
-      .populate('sahibi', 'ad soyad')
-    
-    if (!ilan) {
-      return res.status(404).json({ 
-        success: false, 
-        message: 'İlan bulunamadı' 
-      })
-    }
-    
-    res.json({
-      success: true,
-      ilan
-    })
-  } catch (error) {
-    console.error('İlan detayı getirilirken hata:', error)
-    res.status(500).json({ 
-      success: false, 
-      message: 'İlan detayı yüklenirken bir hata oluştu' 
-    })
-  }
-})
-
 // Kullanıcının ilanlarını getir
 router.get('/benim-ilanlarim', auth, async (req, res) => {
   try {
+    console.log('Kullanıcı ilanları getiriliyor:', req.user._id)
+    
     const ilanlar = await Ilan.find({ sahibi: req.user._id })
-    res.json(ilanlar)
+      .sort({ createdAt: -1 })
+    
+    console.log('Bulunan ilan sayısı:', ilanlar.length)
+    
+    res.json({
+      success: true,
+      ilanlar
+    })
   } catch (error) {
-    res.status(500).json({ message: 'Sunucu hatası' })
+    console.error('Kullanıcı ilanları getirme hatası:', error)
+    res.status(500).json({ 
+      success: false,
+      message: 'İlanlar yüklenirken bir hata oluştu',
+      error: error.message 
+    })
   }
 })
 
@@ -190,6 +178,32 @@ router.delete('/:id', auth, async (req, res) => {
     res.json({ message: 'İlan silindi' })
   } catch (error) {
     res.status(500).json({ message: 'Sunucu hatası' })
+  }
+})
+
+// Tekil ilan detayını getir (EN SONDA OLMALI!)
+router.get('/:id', async (req, res) => {
+  try {
+    const ilan = await Ilan.findById(req.params.id)
+      .populate('sahibi', 'ad soyad')
+    
+    if (!ilan) {
+      return res.status(404).json({ 
+        success: false, 
+        message: 'İlan bulunamadı' 
+      })
+    }
+    
+    res.json({
+      success: true,
+      ilan
+    })
+  } catch (error) {
+    console.error('İlan detayı getirilirken hata:', error)
+    res.status(500).json({ 
+      success: false, 
+      message: 'İlan detayı yüklenirken bir hata oluştu' 
+    })
   }
 })
 

@@ -37,7 +37,7 @@ import {
 } from 'react-icons/fa'
 
 // API URL'ini doğrudan tanımla
-const API_URL = 'http://localhost:5001'
+const API_URL = 'https://pazar-liocom-production.up.railway.app'
 
 const Kesfet = () => {
   const navigate = useNavigate()
@@ -186,43 +186,43 @@ const Kesfet = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10 lg:py-12">
         {/* Minimal Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-light text-gray-900 dark:text-white mb-4">
+        <div className="text-center mb-8 sm:mb-10 md:mb-12 lg:mb-16">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-gray-900 dark:text-white mb-2 sm:mb-3 md:mb-4">
             Keşfet
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 max-w-lg mx-auto">
+          <p className="text-sm sm:text-base md:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto px-2 sm:px-4">
             Yurt arkadaşlarınızın satışa çıkardığı ürünleri keşfedin
           </p>
         </div>
 
         {/* Clean Search Bar */}
-        <div className="max-w-2xl mx-auto mb-12">
+        <div className="max-w-2xl mx-auto mb-8 sm:mb-10 md:mb-12">
           <div className="relative">
-            <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+            <FaSearch className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-5 sm:h-5" />
             <input
               type="text"
               placeholder="Ne arıyorsunuz?"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 bg-gray-50 dark:bg-gray-800 border-0 rounded-2xl text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-gray-700 transition-all duration-200"
+              className="w-full pl-10 sm:pl-12 pr-4 py-3 sm:py-4 bg-gray-50 dark:bg-gray-800 border-0 rounded-xl sm:rounded-2xl text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-gray-700 transition-all duration-200 text-sm sm:text-base"
             />
           </div>
         </div>
 
         {/* Minimal Filter Bar */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center space-x-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 sm:mb-8 gap-4 sm:gap-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+              className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
                 showFilters 
                   ? 'bg-blue-600 text-white' 
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
-              <FaFilter className="inline mr-2" />
+              <FaFilter className="inline mr-1 sm:mr-2 w-3 h-3 sm:w-4 sm:h-4" />
               Filtreler
             </button>
             

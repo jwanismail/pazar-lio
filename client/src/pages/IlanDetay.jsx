@@ -23,7 +23,7 @@ import {
 } from 'react-icons/fa'
 
 // API URL'ini doğrudan tanımla
-const API_URL = 'http://localhost:5001'
+const API_URL = 'https://pazar-liocom-production.up.railway.app'
 
 const IlanDetay = () => {
   const { id } = useParams()
@@ -190,38 +190,38 @@ const IlanDetay = () => {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 md:py-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-6 sm:mb-8">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+            className="flex items-center px-3 sm:px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 text-sm sm:text-base"
           >
-            <FaArrowLeft className="mr-2" />
+            <FaArrowLeft className="mr-1 sm:mr-2 w-3 h-3 sm:w-4 sm:h-4" />
             Geri Dön
           </button>
           
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <button
               onClick={() => setIsLiked(!isLiked)}
-              className={`p-3 rounded-full shadow-lg transition-all duration-300 ${
+              className={`p-2 sm:p-3 rounded-full shadow-lg transition-all duration-300 ${
                 isLiked 
                   ? 'bg-red-500 text-white hover:bg-red-600' 
                   : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:text-red-500'
               }`}
             >
-              <FaHeart className="text-lg" />
+              <FaHeart className="text-sm sm:text-lg" />
             </button>
             <button
               onClick={handleShare}
-              className="p-3 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+              className="p-2 sm:p-3 bg-white dark:bg-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
             >
-              <FaShare className="text-lg" />
+              <FaShare className="text-sm sm:text-lg" />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {/* Sol Taraf - Resim Galerisi */}
           <div className="space-y-6">
             {/* Ana Resim */}

@@ -23,7 +23,7 @@ import {
 import { useAuth } from '../context/AuthContext'
 
 // API URL'ini doğrudan tanımla
-const API_URL = 'http://localhost:5001'
+const API_URL = 'https://pazar-liocom-production.up.railway.app'
 
 const IlanDuzenle = () => {
   const { id } = useParams()
@@ -239,38 +239,38 @@ const IlanDuzenle = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 py-4 sm:py-6 md:py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
               <button
                 onClick={() => navigate('/ilanlarim')}
-                className="flex items-center space-x-2 px-4 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm sm:text-base"
               >
-                <FaArrowLeft className="text-sm" />
+                <FaArrowLeft className="text-xs sm:text-sm w-3 h-3 sm:w-4 sm:h-4" />
                 <span>Geri Dön</span>
               </button>
               <div>
-                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
                   İlan Düzenle
                 </h1>
-                <p className="text-gray-600 dark:text-gray-400 mt-1">
+                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
                   İlanınızı güncelleyin ve daha iyi sonuçlar alın
                 </p>
               </div>
             </div>
-            <div className="flex space-x-3">
+            <div className="flex space-x-2 sm:space-x-3">
               <button
                 onClick={() => setPreviewMode(!previewMode)}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200 ${
+                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 rounded-lg transition-all duration-200 text-xs sm:text-sm ${
                   previewMode 
                     ? 'bg-blue-600 text-white shadow-lg' 
                     : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 shadow-sm hover:shadow-md'
                 }`}
               >
-                <FaEye className="text-sm" />
+                <FaEye className="text-xs sm:text-sm w-3 h-3 sm:w-4 sm:h-4" />
                 <span>{previewMode ? 'Düzenle' : 'Önizle'}</span>
               </button>
             </div>
